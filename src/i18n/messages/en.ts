@@ -313,6 +313,8 @@ const en: Messages = {
     printHint: 'Print- and ATS-friendly version.',
   },
   llms: {
+    intro:
+      'Portfolio in Portuguese and English with real e-commerce case studies, a web/PDF résumé and technical details for each project.',
     profile: 'Profile',
     experience: 'Experience',
     projects: 'Selected projects',
@@ -322,6 +324,19 @@ const en: Messages = {
     certifications: 'Certifications and recognition',
     links: 'Links',
     languages: 'Languages',
+    fullName: 'Full name',
+    role: 'Role',
+    location: 'Location',
+    availability: 'Availability',
+    objective: 'Objective',
+    keySkills: 'Core skills',
+    openTo: 'Open to',
+    education: 'Education',
+    stackLabel: 'Stack',
+    siteLabel: 'Site',
+    cvJson: 'structured résumé data for parsers and agents',
+    sitemapHint: 'sitemap with every URL',
+    robotsHint: 'crawling policy',
   },
   notFound: {
     eyebrow: '404',
