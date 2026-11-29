@@ -144,6 +144,7 @@ Recomeçar o site em **Next.js App Router estático**, com foco em:
 | `/pt/curriculo`, `/en/resume` | Currículo web (sem shell) | Estática; rewrite para `/cv` |
 | `/pt/cv.json`, `/en/cv.json` | Currículo estruturado | Route handler estático |
 | `/pt/llms.txt`, `/en/llms.txt` | Resumo para LLMs | Route handler estático |
+| `/llms.txt` | Resumo para LLMs na raiz (pt, 200 sem redirect) | Route handler estático |
 | `/sitemap.xml`, `/robots.txt` | 30 URLs com hreflang | Estática |
 | `/pt/opengraph-image`, `/en/opengraph-image` | OG localizada | Estática |
 | `/pt/cv`, `/en/cv` | Alias interno do CV (redireciona para o caminho público) | Redirect |
@@ -217,7 +218,7 @@ Regra: **se um fato não está no repositório ou não foi confirmado pelo Luan,
 - `og:locale`, `og:locale:alternate`, imagem OG localizada, alt traduzido.
 - JSON-LD: `Person` + `WebSite` global; `AboutPage`, `CollectionPage` + `ItemList`, `CreativeWork`, `ContactPage`, `ProfilePage`, `BreadcrumbList`.
 - `sitemap.xml` com 30 URLs e alternates absolutos; `robots.txt` libera buscadores/IA.
-- `llms.txt` e `cv.json` por idioma; aliases pt na raiz.
+- `llms.txt` (Markdown com links absolutos, H1 + resumo + seções) em `/llms.txt`, `/pt/llms.txt` e `/en/llms.txt`; `cv.json` por idioma.
 - Filtros de projetos client-side mantendo todos os cards no HTML.
 - `/` não entra no sitemap; bots sempre recebem pt 200.
 

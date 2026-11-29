@@ -71,6 +71,7 @@ src/
       llms.txt/route.ts       # resumo para LLMs por idioma
       opengraph-image.tsx     # OG localizada
       not-found.tsx
+    llms.txt/route.ts         # /llms.txt na raiz (200, sem redirect)
     sitemap.ts
     robots.ts
   components/

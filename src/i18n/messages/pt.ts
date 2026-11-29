@@ -311,6 +311,8 @@ const pt = {
     printHint: 'Versão para impressão e ATS.',
   },
   llms: {
+    intro:
+      'Portfólio em português e inglês com cases reais de e-commerce, currículo web/PDF e detalhes técnicos de cada projeto.',
     profile: 'Perfil',
     experience: 'Experiência',
     projects: 'Projetos selecionados',
@@ -320,6 +322,19 @@ const pt = {
     certifications: 'Certificados e reconhecimentos',
     links: 'Links',
     languages: 'Idiomas',
+    fullName: 'Nome completo',
+    role: 'Cargo',
+    location: 'Localização',
+    availability: 'Disponibilidade',
+    objective: 'Objetivo',
+    keySkills: 'Competências principais',
+    openTo: 'Aberto a',
+    education: 'Formação',
+    stackLabel: 'Stack',
+    siteLabel: 'Site',
+    cvJson: 'currículo estruturado para parsers e agentes',
+    sitemapHint: 'mapa do site com todas as URLs',
+    robotsHint: 'política de rastreamento',
   },
   notFound: {
     eyebrow: '404',

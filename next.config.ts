@@ -48,7 +48,6 @@ const nextConfig: NextConfig = {
       ...legacyRedirects,
       { source: '/pt/stack', destination: '/pt/tecnologias', permanent: true },
       ...cvRedirects,
-      { source: '/llms.txt', destination: '/pt/llms.txt', permanent: true },
       { source: '/cv.json', destination: '/pt/cv.json', permanent: true },
     ]
   },
