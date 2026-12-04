@@ -52,6 +52,5 @@ for (const slug of projectSlugs) {
 await writeFile(blurFile, `${JSON.stringify(blurData, null, 2)}\n`)
 
 await sharp(profileSource)
-  .resize({ width: 460, height: 460, fit: 'cover' })
-  .webp({ quality: 88 })
+  .webp({ lossless: true, effort: 6 })
   .toFile(profileOutput)

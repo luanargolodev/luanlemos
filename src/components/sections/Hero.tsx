@@ -159,6 +159,7 @@ export function Hero({
                   })}
                   fill
                   priority
+                  quality={100}
                   sizes="(min-width: 1024px) 340px, (min-width: 640px) 384px, 80vw"
                   className="object-cover saturate-[0.92]"
                 />
