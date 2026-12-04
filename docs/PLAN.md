@@ -169,7 +169,7 @@ src/app/[locale]/
 src/app/sitemap.ts robots.ts manifest.ts
 src/proxy.ts                 # raiz + caminhos sem locale válido
 src/views/                   # Home, About, Experience, Projects, Project, Stack, Contact, Resume
-src/components/              # layout, sections, ui, i18n, seo, motion
+src/components/              # layout, sections, ui, i18n, seo, motion, analytics
 src/content/                 # facts + pt/en + types + getContent
 src/i18n/                    # locales.json, routing, messages pt/en, format
 scripts/                     # imagens, CV, marca, check-i18n
@@ -257,7 +257,8 @@ Regra: **se um fato não está no repositório ou não foi confirmado pelo Luan,
 - Repositório: `github.com/luanargolodev/luanlemos`.
 - Branch de trabalho `v3`; padrão `main` (ainda no SPA antigo).
 - PR #1 (`v3` → `main`) aberto.
-- Vercel + `NEXT_PUBLIC_SITE_URL=https://luanlemos.dev`; Analytics só com `process.env.VERCEL`.
+- Vercel + `NEXT_PUBLIC_SITE_URL=https://luanlemos.dev`; Vercel Analytics só com `process.env.VERCEL`.
+- GTM `GTM-MFLX5KF8` em todas as páginas (`next/script`, `afterInteractive`); GA4 pelo container ou, opcionalmente, `NEXT_PUBLIC_GA_ID` (nunca os dois).
 - **Estado em 21/11/2026:** deploy bloqueado por “Account is blocked” e `luanlemos.dev` sem DNS. Bloqueio externo, não de código.
 
 ---
@@ -279,7 +280,7 @@ Regra: **se um fato não está no repositório ou não foi confirmado pelo Luan,
 | D11 | Estado do menu derivado da rota | Fechar em back/forward | `openPath === pathname` |
 | D12 | CV em 3 formatos, pré-gerado | ATS + performance | `npm run cv` após mudanças |
 | D13 | Sem métricas inventadas | Credibilidade | Outcomes verificáveis |
-| D14 | Analytics só na Vercel | Evitar script desnecessário | `process.env.VERCEL` |
+| D14 | Vercel Analytics só na Vercel; GTM global | Medição de produto sem depender da Vercel | `process.env.VERCEL` para Vercel Analytics; GTM em todas as páginas |
 | D15 | Marca gerada por script | Consistência de assets | `npm run brand` |
 | D16 | i18n próprio, sem next-intl | Zero runtime no cliente; copy simples; controle de SEO | Camada ~200 linhas, tipada |
 | D17 | `/pt` + `/en` com slugs traduzidos | URLs explícitas e simetria | Redirects para URLs antigas |
@@ -379,7 +380,7 @@ npm run brand        # ícones e marca do OG
 
 - Resolver conta Vercel e DNS de `luanlemos.dev`.
 - Merge do PR #1 (`v3` → `main`).
-- Configurar `NEXT_PUBLIC_SITE_URL`, Analytics e Google Search Console.
+- Configurar `NEXT_PUBLIC_SITE_URL`, GTM/GA4 (container `GTM-MFLX5KF8`), Analytics e Google Search Console.
 - Enviar sitemap e validar os dois idiomas/hreflang em produção.
 
 **Aceite:** domínio resolve, rotas 200, sitemap aceito, analytics ativo.
