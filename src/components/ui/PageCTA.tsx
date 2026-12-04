@@ -66,10 +66,6 @@ export function PageCTA({
               </div>
               <p className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="size-1.5 rounded-full bg-status" />
-                  {content.profile.availability}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
                   <MapPin className="size-3" />
                   {content.profile.location}
                 </span>

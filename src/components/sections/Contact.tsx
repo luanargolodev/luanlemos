@@ -81,13 +81,6 @@ export function Contact({
 
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="relative flex size-1.5">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-status opacity-60" />
-                    <span className="relative inline-flex size-1.5 rounded-full bg-status" />
-                  </span>
-                  {profile.availability}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
                   <MapPin className="size-3" />
                   {profile.location}
                 </span>

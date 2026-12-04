@@ -74,7 +74,6 @@ export async function buildLlmsTxt(locale: string) {
     `- ${messages.llms.fullName}: ${profile.fullName} (${profile.name})`,
     `- ${messages.llms.role}: ${profile.role}`,
     `- ${messages.llms.location}: ${profile.location}`,
-    `- ${messages.llms.availability}: ${profile.availability}`,
     `- ${messages.llms.objective}: ${resume.objective}`,
     `- ${messages.llms.keySkills}: ${resume.keySkills}`,
     `- ${messages.llms.openTo}: ${resume.openTo}`,

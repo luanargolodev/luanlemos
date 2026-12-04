@@ -112,7 +112,6 @@ export interface ProfileText {
   summary: string
   bio: string[]
   location: string
-  availability: string
   educationCourse: string
   skills: string[]
 }
@@ -145,7 +144,6 @@ export interface Resume extends ResumeText {
   fullName: string
   title: string
   location: string
-  availability: string
   updatedAt: string
   links: {
     portfolio: string

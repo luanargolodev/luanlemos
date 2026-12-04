@@ -106,7 +106,7 @@ export function ResumeView({
               {resume.objective}
             </p>
             <p className="mt-3 text-[13px] leading-relaxed text-zinc-600">
-              {resume.availability} · {resume.location}
+              {resume.location}
             </p>
             <p className="mt-2 break-words text-[13px] leading-relaxed text-zinc-700">
               <a className="cv-link" href={`mailto:${resume.links.email}`}>

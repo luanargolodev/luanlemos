@@ -54,14 +54,6 @@ export function Hero({
       <div className="container-page relative">
         <div className="grid items-center gap-14 lg:grid-cols-[1.18fr_0.82fr] lg:gap-16">
           <div className="animate-rise">
-            <p className="inline-flex items-center gap-2.5 rounded-full border border-line/80 bg-surface/60 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted backdrop-blur">
-              <span className="relative flex size-1.5">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-status opacity-60" />
-                <span className="relative inline-flex size-1.5 rounded-full bg-status" />
-              </span>
-              {profile.availability}
-            </p>
-
             <h1 className="hero-title mt-7 font-display text-[clamp(3.5rem,10vw,6.25rem)] font-semibold leading-[0.9] tracking-[-0.045em]">
               <span className="mb-4 block font-mono text-[11px] font-normal uppercase tracking-[0.22em] text-accent md:text-xs">
                 {profile.role}

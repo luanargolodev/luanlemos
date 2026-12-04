@@ -17,7 +17,6 @@ export interface Profile {
   phoneHref: string
   whatsapp: string
   location: string
-  availability: string
   startDate: string
   avatar: string
   cvUrl: string

@@ -14,7 +14,6 @@ const pt: ContentText = {
       'Sou formado em Análise e Desenvolvimento de Sistemas pela Estácio e mantenho projetos e contribuições abertas no GitHub.',
     ],
     location: 'Brasil · Remoto',
-    availability: 'Aberto a networking',
     educationCourse: 'Análise e Desenvolvimento de Sistemas',
     skills: [
       'React.js',
@@ -341,7 +340,7 @@ const pt: ContentText = {
     objective:
       'Desenvolvedor Front-end Pleno com foco em e-commerce, React.js, Next.js, Deco.cx, VTEX e Shopify.',
     summary:
-      'Desenvolvedor Front-end Pleno com 4+ anos de experiência em e-commerce de marcas de alcance nacional e operações internacionais. Atuação de ponta a ponta em lojas como Zee.Dog, Zee.Now e Nannacay, com React.js, Next.js, TypeScript, JavaScript, Preact, Tailwind CSS, Deco.cx, VTEX, Shopify e BFF. Experiência com temas Shopify em Liquid, componentes reutilizáveis, performance, acessibilidade e colaboração próxima a design e produto. Aberto a networking e conversas sobre front-end, e-commerce e produto.',
+      'Desenvolvedor Front-end Pleno com 4+ anos de experiência em e-commerce de marcas de alcance nacional e operações internacionais. Atuação de ponta a ponta em lojas como Zee.Dog, Zee.Now e Nannacay, com React.js, Next.js, TypeScript, JavaScript, Preact, Tailwind CSS, Deco.cx, VTEX, Shopify e BFF. Experiência com temas Shopify em Liquid, componentes reutilizáveis, performance, acessibilidade e colaboração próxima a design e produto.',
     keySkills:
       'React.js, Next.js, TypeScript, JavaScript, Preact, Tailwind CSS, HTML5, CSS3, Sass, Deco.cx, VTEX, VTEX IO, Shopify, Liquid, BFF (Backend for Frontend), Google Tag Manager, Google Analytics 4, Deno, Node.js, Git, performance web, acessibilidade (WCAG) e desenvolvimento Front-end / Frontend.',
     skillGroups: [
