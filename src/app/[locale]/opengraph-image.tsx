@@ -120,29 +120,6 @@ export default async function OpengraphImage({
               luanlemos.dev
             </div>
           </div>
-
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 10,
-              border: '1px solid #26262f',
-              borderRadius: 999,
-              padding: '8px 16px',
-              fontSize: 18,
-              color: '#a8a8b3',
-            }}
-          >
-            <div
-              style={{
-                width: 9,
-                height: 9,
-                borderRadius: '50%',
-                backgroundColor: '#4ade80',
-              }}
-            />
-            {content.profile.availability}
-          </div>
         </div>
 
         <div

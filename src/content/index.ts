@@ -74,7 +74,6 @@ function buildContent(locale: string, text: ContentText): Content {
     fullName: profile.fullName,
     title: profile.role,
     location: profile.location,
-    availability: profile.availability,
     updatedAt: formatLongMonth(new Date(), meta.dateLocale),
     links: {
       portfolio: `${site.url}/${locale}`,

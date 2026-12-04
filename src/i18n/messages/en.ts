@@ -270,7 +270,6 @@ const en: Messages = {
       curriculum: 'CV',
       curriculumValue: 'PDF · 2 pages',
     },
-    availability: 'Open to networking',
     heading: "Let's talk",
     sectionDescription:
       'I enjoy talking about front-end, performance, and interface architecture. If you want to exchange ideas or discuss a project, reach out.',
@@ -291,7 +290,6 @@ const en: Messages = {
       'If you want to exchange ideas about front-end, e-commerce, or product, my email and LinkedIn are open.',
     talk: 'Get in touch',
     cv: 'CV',
-    availability: 'Open to networking',
   },
   cv: {
     back: 'Back to portfolio',
@@ -308,7 +306,7 @@ const en: Messages = {
     stack: 'Stack',
     links: 'Links',
     footerBefore:
-      'Open to networking and conversations about front-end, e-commerce, and product. This CV is also available at',
+      'Conversations about front-end, e-commerce, and product. This CV is also available at',
     footerAnd: 'and as a PDF at',
     printHint: 'Print- and ATS-friendly version.',
   },
@@ -327,7 +325,6 @@ const en: Messages = {
     fullName: 'Full name',
     role: 'Role',
     location: 'Location',
-    availability: 'Availability',
     objective: 'Objective',
     keySkills: 'Core skills',
     openTo: 'Open to',

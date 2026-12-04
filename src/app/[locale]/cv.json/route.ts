@@ -27,7 +27,6 @@ export async function GET(
     title: resume.title,
     summary: resume.summary,
     location: resume.location,
-    availability: resume.availability,
     updatedAt: resume.updatedAt,
     objective: resume.objective,
     keySkills: resume.keySkills,

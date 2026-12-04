@@ -14,7 +14,6 @@ const en: ContentText = {
       'I hold a degree in Systems Analysis and Development from Estácio and keep open projects and contributions on GitHub.',
     ],
     location: 'Brazil · Remote',
-    availability: 'Open to networking',
     educationCourse: 'Systems Analysis and Development',
     skills: [
       'React.js',
@@ -341,7 +340,7 @@ const en: ContentText = {
     objective:
       'Mid-level Front-end Developer focused on e-commerce, React.js, Next.js, Deco.cx, VTEX, and Shopify.',
     summary:
-      'Mid-level Front-end Developer with 4+ years of experience in e-commerce for nationally recognized brands and international operations. End-to-end work on stores such as Zee.Dog, Zee.Now, and Nannacay, using React.js, Next.js, TypeScript, JavaScript, Preact, Tailwind CSS, Deco.cx, VTEX, Shopify, and BFF. Experience with Shopify Liquid themes, reusable components, performance, accessibility, and close collaboration with design and product. Open to networking and conversations about front-end, e-commerce, and product.',
+      'Mid-level Front-end Developer with 4+ years of experience in e-commerce for nationally recognized brands and international operations. End-to-end work on stores such as Zee.Dog, Zee.Now, and Nannacay, using React.js, Next.js, TypeScript, JavaScript, Preact, Tailwind CSS, Deco.cx, VTEX, Shopify, and BFF. Experience with Shopify Liquid themes, reusable components, performance, accessibility, and close collaboration with design and product.',
     keySkills:
       'React.js, Next.js, TypeScript, JavaScript, Preact, Tailwind CSS, HTML5, CSS3, Sass, Deco.cx, VTEX, VTEX IO, Shopify, Liquid, BFF (Backend for Frontend), Google Tag Manager, Google Analytics 4, Deno, Node.js, Git, web performance, accessibility (WCAG), and Front-end development.',
     skillGroups: [

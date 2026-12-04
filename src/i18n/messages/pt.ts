@@ -269,7 +269,6 @@ const pt = {
       curriculum: 'Currículo',
       curriculumValue: 'PDF · 2 páginas',
     },
-    availability: 'Aberto a networking',
     heading: 'Vamos conversar',
     sectionDescription:
       'Gosto de conversar sobre front-end, performance e arquitetura de interfaces. Se quiser trocar uma ideia ou falar sobre um projeto, me chama.',
@@ -290,7 +289,6 @@ const pt = {
       'Se você quer trocar uma ideia sobre front-end, e-commerce ou produto, meu e-mail e LinkedIn estão abertos.',
     talk: 'Falar comigo',
     cv: 'Currículo',
-    availability: 'Aberto a networking',
   },
   cv: {
     back: 'Voltar ao portfólio',
@@ -306,7 +304,7 @@ const pt = {
     certifications: 'Certificações e Reconhecimentos',
     stack: 'Stack',
     links: 'Links',
-    footerBefore: 'Aberto a networking e conversas sobre front-end, e-commerce e produto. Este currículo também está disponível em',
+    footerBefore: 'Conversas sobre front-end, e-commerce e produto. Este currículo também está disponível em',
     footerAnd: 'e em PDF em',
     printHint: 'Versão para impressão e ATS.',
   },
@@ -325,7 +323,6 @@ const pt = {
     fullName: 'Nome completo',
     role: 'Cargo',
     location: 'Localização',
-    availability: 'Disponibilidade',
     objective: 'Objetivo',
     keySkills: 'Competências principais',
     openTo: 'Aberto a',
