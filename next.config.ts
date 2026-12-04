@@ -41,7 +41,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
     formats: ['image/avif', 'image/webp'],
-    qualities: [75, 82],
+    qualities: [75, 82, 100],
   },
   async redirects() {
     return [

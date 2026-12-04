@@ -72,6 +72,7 @@ export function AboutView({
                   alt={`${messages.hero.photoAlt.replace('{name}', profile.name)}`}
                   fill
                   priority
+                  quality={100}
                   sizes="(min-width: 1024px) 360px, 80vw"
                   className="object-cover saturate-[0.92]"
                 />
