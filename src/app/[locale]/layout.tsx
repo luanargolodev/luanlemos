@@ -3,6 +3,8 @@ import { Bricolage_Grotesque, Inter, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { notFound } from 'next/navigation'
 
+import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics'
+import { GoogleTagManager } from '@/components/analytics/GoogleTagManager'
 import { ThemeProvider } from '@/components/layout/ThemeProvider'
 import { BackToTop } from '@/components/layout/BackToTop'
 import { LocaleCookie } from '@/components/layout/LocaleCookie'
@@ -124,6 +126,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <body>
+        <GoogleTagManager />
         <ThemeProvider>
           <a
             href="#conteudo"
@@ -144,6 +147,7 @@ export default async function LocaleLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
+        <GoogleAnalytics />
         {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>

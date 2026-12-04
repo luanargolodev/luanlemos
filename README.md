@@ -14,6 +14,7 @@ O plano completo do site está em [`docs/PLAN.md`](docs/PLAN.md): objetivo, hist
 - `next-themes` para dark/light sem flash
 - `next/font` para Bricolage Grotesque, Inter e JetBrains Mono
 - i18n próprio, tipado e server-only (sem biblioteca no bundle do cliente)
+- Google Tag Manager (`GTM-MFLX5KF8`) + GA4 opcional via `NEXT_PUBLIC_GA_ID`
 - Vercel Analytics
 
 ## Rodando localmente
@@ -168,8 +169,10 @@ O deploy é feito na [Vercel](https://vercel.com), a partir do repositório `lua
 1. Fazer merge do PR `v3` → `main`.
 2. Configurar `NEXT_PUBLIC_SITE_URL=https://luanlemos.dev`.
 3. Apontar o domínio e o DNS (incluindo `www` → apex).
-4. Ativar Vercel Analytics.
-5. Enviar `https://luanlemos.dev/sitemap.xml` no Google Search Console e validar os idiomas.
+4. O GTM (`GTM-MFLX5KF8`) já carrega em todas as páginas; configure a tag do GA4 dentro do container.
+5. Se preferir carregar o GA4 direto pelo site, defina `NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX` — não use as duas opções ao mesmo tempo para não duplicar pageviews.
+6. Ativar Vercel Analytics.
+7. Enviar `https://luanlemos.dev/sitemap.xml` no Google Search Console e validar os idiomas.
 
 Pull requests e branches geram preview deployments automaticamente.
 
