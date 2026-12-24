@@ -333,6 +333,31 @@ const pt = {
     sitemapHint: 'mapa do site com todas as URLs',
     robotsHint: 'política de rastreamento',
   },
+  chat: {
+    launcher: 'Pergunte ao Alfred',
+    launcherAria: 'Abrir o chat do Alfred, assistente do portfólio',
+    title: 'Alfred',
+    subtitle: 'Assistente do portfólio',
+    close: 'Fechar chat',
+    intro:
+      'Oi! Sou o Alfred. Posso responder sobre a experiência, os projetos e as tecnologias do Luan, com base apenas no portfólio dele.',
+    nameLabel: 'Seu nome',
+    namePlaceholder: 'Como posso te chamar?',
+    questionLabel: 'Sua pergunta',
+    questionPlaceholder: 'Pergunte sobre o Luan...',
+    send: 'Enviar',
+    thinking: 'Alfred está digitando',
+    suggestionsLabel: 'Perguntas sugeridas',
+    suggestions: [
+      'Quais projetos o Luan já desenvolveu?',
+      'Quais tecnologias ele domina?',
+      'Como entro em contato com o Luan?',
+    ],
+    disclaimer: 'Respostas geradas por IA com base no portfólio do Luan.',
+    error: 'Não consegui responder agora. Tente novamente em instantes.',
+    errorBusy:
+      'Muitas perguntas em pouco tempo. Aguarde um instante e tente de novo.',
+  },
   notFound: {
     eyebrow: '404',
     explore: 'Continue explorando',

@@ -1,3 +1,4 @@
+import { ChatWidget } from '@/components/chat/ChatWidget'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { getContent } from '@/content'
@@ -23,6 +24,10 @@ export default async function SiteLayout({
         {children}
       </main>
       <SiteFooter locale={locale} messages={messages} content={content} />
+      <ChatWidget
+        apiUrl={process.env.NEXT_PUBLIC_ALFRED_API_URL ?? ''}
+        labels={messages.chat}
+      />
     </div>
   )
 }

@@ -28,6 +28,29 @@ npm run dev
 
 O site fica em `http://localhost:3000` e redireciona `/` para `/pt` ou `/en` conforme o idioma do navegador/cookie.
 
+## Chat com IA (Alfred)
+
+O canto inferior esquerdo traz o botão flutuante **Pergunte ao Alfred**, disponível nas páginas com o shell do site (pt/en). Ele abre um painel de chat que chama a API RAG do repositório [`rag-luanlemos`](https://github.com/luanargolodev/rag-luanlemos) em `POST /api/chat`.
+
+- Componente: `src/components/chat/ChatWidget.tsx` (`'use client'`), incluído em `src/app/[locale]/(site)/layout.tsx`.
+- Textos pt/en: chave `chat` em `src/i18n/messages/pt.ts` e `en.ts` (o componente recebe tudo por props, sem dicionário no cliente).
+- Configure a URL pública da API (sem barra final):
+
+```bash
+# .env.local (e nas Environment Variables da Vercel)
+NEXT_PUBLIC_ALFRED_API_URL=https://seu-projeto-alfred.vercel.app
+```
+
+Sem essa variável o botão não é renderizado. O domínio do portfólio precisa estar liberado em `ALLOWED_ORIGINS` na API (o padrão já inclui `https://luanlemos.dev` e `https://www.luanlemos.dev`).
+
+Para testar localmente, rode a API em `http://localhost:8000` (`uvicorn api.index:app --port 8000` no repositório `rag-luanlemos`) e o site com:
+
+```powershell
+$env:NEXT_PUBLIC_ALFRED_API_URL="http://localhost:8000"; npm run dev
+```
+
+`http://localhost:3000` já está liberado no CORS padrão da API.
+
 ## Scripts
 
 ```bash
@@ -76,6 +99,7 @@ src/
     sitemap.ts
     robots.ts
   components/
+    chat/                     # widget do chat com IA (Alfred)
     i18n/                     # seletor de idioma + bandeiras SVG
     layout/                   # header, nav, menu mobile, CV, tema, footer, marca
     sections/                 # Hero, previews, Experience, TechStack, Contact...

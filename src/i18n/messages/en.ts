@@ -335,6 +335,31 @@ const en: Messages = {
     sitemapHint: 'sitemap with every URL',
     robotsHint: 'crawling policy',
   },
+  chat: {
+    launcher: 'Ask Alfred',
+    launcherAria: 'Open chat with Alfred, the portfolio assistant',
+    title: 'Alfred',
+    subtitle: 'Portfolio assistant',
+    close: 'Close chat',
+    intro:
+      "Hi! I'm Alfred. I can answer questions about Luan's experience, projects, and technologies, based only on his portfolio.",
+    nameLabel: 'Your name',
+    namePlaceholder: 'What should I call you?',
+    questionLabel: 'Your question',
+    questionPlaceholder: 'Ask about Luan...',
+    send: 'Send',
+    thinking: 'Alfred is typing',
+    suggestionsLabel: 'Suggested questions',
+    suggestions: [
+      'Which projects has Luan already developed?',
+      'Which technologies does he master?',
+      'How can I contact Luan?',
+    ],
+    disclaimer: "AI-generated answers based on Luan's portfolio.",
+    error: "I couldn't answer right now. Please try again in a moment.",
+    errorBusy:
+      'Too many questions in a short time. Wait a moment and try again.',
+  },
   notFound: {
     eyebrow: '404',
     explore: 'Keep exploring',
