@@ -749,7 +749,7 @@ html.motion-ready [data-reveal].is-revealed {
 
 /* Chat widget */
 .chat-panel {
-  transform-origin: bottom left;
+  transform-origin: bottom right;
   animation: menu-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 

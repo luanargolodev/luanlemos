@@ -22,22 +22,86 @@ interface ChatEntry {
   error?: boolean
 }
 
-function renderInline(text: string): ReactNode[] {
+const LINK_PATTERN =
+  /(https?:\/\/[^\s<>()]+[^\s<>().,;:!?])|([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})|(\+?\d[\d\s().-]{8,}\d)/g
+
+const LINK_CLASS =
+  'font-medium text-accent underline decoration-accent/40 underline-offset-2 transition-colors hover:decoration-accent'
+
+function renderTextWithLinks(text: string, keyPrefix: string): ReactNode[] {
+  const nodes: ReactNode[] = []
+  let lastIndex = 0
+  let matchIndex = 0
+
+  for (const match of text.matchAll(LINK_PATTERN)) {
+    const raw = match[0]
+    const start = match.index ?? 0
+    if (start > lastIndex) nodes.push(text.slice(lastIndex, start))
+
+    const key = `${keyPrefix}-${matchIndex}`
+    matchIndex += 1
+
+    if (match[1]) {
+      nodes.push(
+        <a
+          key={key}
+          href={raw}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={LINK_CLASS}
+        >
+          {raw}
+        </a>,
+      )
+    } else if (match[2]) {
+      nodes.push(
+        <a key={key} href={`mailto:${raw}`} className={LINK_CLASS}>
+          {raw}
+        </a>,
+      )
+    } else {
+      const digits = raw.replace(/\D/g, '')
+      if (digits.length < 10 || digits.length > 13) {
+        nodes.push(raw)
+      } else {
+        const href = raw.trim().startsWith('+')
+          ? `tel:+${digits}`
+          : `tel:${digits}`
+        nodes.push(
+          <a key={key} href={href} className={LINK_CLASS}>
+            {raw}
+          </a>,
+        )
+      }
+    }
+
+    lastIndex = start + raw.length
+  }
+
+  if (lastIndex < text.length) nodes.push(text.slice(lastIndex))
+  return nodes
+}
+
+function renderInline(text: string, keyPrefix: string): ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={index} className="font-semibold">
+        <strong key={`${keyPrefix}-${index}`} className="font-semibold">
           {part.slice(2, -2)}
         </strong>
       )
     }
-    return <span key={index}>{part}</span>
+    return (
+      <span key={`${keyPrefix}-${index}`}>
+        {renderTextWithLinks(part, `${keyPrefix}-${index}`)}
+      </span>
+    )
   })
 }
 
-function formatAnswer(text: string) {
+function formatAnswer(text: string, keyPrefix: string) {
   const normalized = text.replace(/^\s*[-*]\s+/gm, '• ')
-  return renderInline(normalized)
+  return renderInline(normalized, keyPrefix)
 }
 
 export function ChatWidget({
@@ -51,6 +115,7 @@ export function ChatWidget({
   const [entries, setEntries] = useState<ChatEntry[]>([])
   const [question, setQuestion] = useState('')
   const [name, setName] = useState('')
+  const [nameConfirmed, setNameConfirmed] = useState(false)
   const [loading, setLoading] = useState(false)
 
   const panelId = useId()
@@ -89,12 +154,27 @@ export function ChatWidget({
 
   if (!endpoint) return null
 
+  function confirmName() {
+    const trimmed = name.trim().slice(0, 50)
+    if (!trimmed) return
+    setName(trimmed)
+    setNameConfirmed(true)
+    try {
+      window.localStorage.setItem('alfred:user-name', trimmed)
+    } catch {
+      // ignora falha ao salvar o nome localmente
+    }
+  }
+
   function openPanel() {
     setOpen(true)
     if (name) return
     try {
       const saved = window.localStorage.getItem('alfred:user-name')
-      if (saved) setName(saved)
+      if (saved) {
+        setName(saved)
+        setNameConfirmed(true)
+      }
     } catch {
       // localStorage indisponível (modo privado restrito); segue sem nome salvo.
     }
@@ -112,6 +192,7 @@ export function ChatWidget({
 
     const userName = name.trim().slice(0, 50)
     if (userName) {
+      setNameConfirmed(true)
       try {
         window.localStorage.setItem('alfred:user-name', userName)
       } catch {
@@ -177,7 +258,7 @@ export function ChatWidget({
           role="dialog"
           aria-modal="false"
           aria-labelledby={titleId}
-          className="chat-panel fixed bottom-20 left-4 right-4 z-[60] flex h-[min(34rem,calc(100dvh-9rem))] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/20 sm:right-auto sm:w-[23.5rem] md:bottom-24 md:left-8"
+          className="chat-panel fixed bottom-20 left-4 right-4 z-[60] flex h-[min(34rem,calc(100dvh-9rem))] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/20 sm:left-auto sm:right-5 sm:w-[23.5rem] md:bottom-24 md:right-8"
         >
           <div className="flex items-center gap-3 border-b border-line/70 px-4 py-3">
             <span
@@ -228,8 +309,10 @@ export function ChatWidget({
                 )}
               >
                 {entry.role === 'assistant' && !entry.error
-                  ? formatAnswer(entry.content)
-                  : entry.content}
+                  ? formatAnswer(entry.content, `msg-${entry.id}`)
+                  : entry.error
+                    ? entry.content
+                    : renderTextWithLinks(entry.content, `msg-${entry.id}`)}
               </div>
             ))}
 
@@ -269,19 +352,29 @@ export function ChatWidget({
             onSubmit={handleSubmit}
             className="border-t border-line/70 p-3"
           >
-            <label htmlFor={nameId} className="sr-only">
-              {labels.nameLabel}
-            </label>
-            <input
-              id={nameId}
-              type="text"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              maxLength={50}
-              autoComplete="given-name"
-              placeholder={labels.namePlaceholder}
-              className="mb-2 w-full rounded-xl border border-line bg-canvas px-3 py-2 text-xs text-fg placeholder:text-faint"
-            />
+            {nameConfirmed ? null : (
+              <>
+                <label htmlFor={nameId} className="sr-only">
+                  {labels.nameLabel}
+                </label>
+                <input
+                  id={nameId}
+                  type="text"
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key !== 'Enter' || !name.trim()) return
+                    event.preventDefault()
+                    confirmName()
+                    inputRef.current?.focus()
+                  }}
+                  maxLength={50}
+                  autoComplete="given-name"
+                  placeholder={labels.namePlaceholder}
+                  className="mb-2 w-full rounded-xl border border-line bg-canvas px-3 py-2 text-xs text-fg placeholder:text-faint"
+                />
+              </>
+            )}
 
             <div className="flex items-center gap-2">
               <label htmlFor={questionId} className="sr-only">
@@ -327,7 +420,7 @@ export function ChatWidget({
         aria-controls={panelId}
         aria-label={open ? labels.close : labels.launcherAria}
         className={cn(
-          'group fixed bottom-5 left-5 z-40 inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-line/80 bg-surface/90 py-2 pl-2 pr-4 text-sm font-medium text-fg shadow-lg shadow-black/10 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 md:bottom-8 md:left-8 print:hidden',
+          'group fixed bottom-5 right-5 z-40 inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-line/80 bg-surface/90 py-2 pl-2 pr-4 text-sm font-medium text-fg shadow-lg shadow-black/10 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 md:bottom-8 md:right-8 print:hidden',
           open && 'border-accent/60 bg-surface',
         )}
       >

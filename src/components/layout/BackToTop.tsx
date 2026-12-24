@@ -48,7 +48,7 @@ export function BackToTop({ label, hint }: { label: string; hint: string }) {
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
       className={cn(
-        'group fixed bottom-5 right-5 z-40 grid size-11 cursor-pointer place-items-center rounded-full border border-line/80 bg-surface/90 text-muted shadow-lg shadow-black/10 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent md:bottom-8 md:right-8 print:hidden',
+        'group fixed bottom-20 right-5 z-40 grid size-11 cursor-pointer place-items-center rounded-full border border-line/80 bg-surface/90 text-muted shadow-lg shadow-black/10 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent md:bottom-24 md:right-8 print:hidden',
         visible
           ? 'translate-y-0 opacity-100'
           : 'pointer-events-none translate-y-3 opacity-0',
