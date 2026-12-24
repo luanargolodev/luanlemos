@@ -747,6 +747,24 @@ html.motion-ready [data-reveal].is-revealed {
   }
 }
 
+/* Chat widget */
+.chat-panel {
+  transform-origin: bottom left;
+  animation: menu-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (max-width: 639px) {
+  .chat-panel {
+    transform-origin: bottom center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-panel {
+    animation: none;
+  }
+}
+
 /* Language switcher */
 .locale-menu {
   visibility: hidden;

@@ -120,6 +120,14 @@ export function Check({ className = 'size-4', ...props }: IconProps) {
   )
 }
 
+export function Close({ className = 'size-4', ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} {...strokeProps} {...props}>
+      <path d="M6 6l12 12M18 6 6 18" />
+    </svg>
+  )
+}
+
 export function GitHub({ className = 'size-4', ...props }: IconProps) {
   return (
     <svg
